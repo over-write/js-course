@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<title>第5回 発展課題：ミニToDo スターター</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 24px auto; padding: 0 16px; line-height: 1.7; }
+  h1 { font-size: 22px; }
+  .row { margin: 12px 0; }
+  input { padding: 6px 10px; }
+  button { padding: 5px 12px; margin-left: 4px; cursor: pointer; }
+  #filter { margin: 12px 0; }
+  ul { list-style: none; padding: 0; }
+  li { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid #eee; }
+  li span { flex: 1; }
+  /* 完了スタイルは用意済み。JSで done クラスを付け外しする */
+  li.done span { text-decoration: line-through; opacity: .5; }
+</style>
+</head>
+<body>
+  <h1>発展課題：ミニToDoアプリ</h1>
+
+  <div class="row">
+    <input id="todo-input" placeholder="やることを入力" />
+    <button id="todo-add">追加</button>
+  </div>
+
+  <!-- ★★ 絞り込み（挑戦枠）。★が終わってから取り組む -->
+  <div id="filter">
+    <button data-f="all">すべて</button>
+    <button data-f="active">未完了</button>
+    <button data-f="done">完了</button>
+  </div>
+
+  <ul id="todo-list"></ul>
+
+  <script>
+    // =========================================================
+    // ★ 必達：追加・完了トグル・削除
+    //   1. #todo-add のクリックで #todo-input の値を読む（空は弾く）
+    //   2. li を作り、テキスト＋「完了」「削除」ボタンを付ける
+    //   3. 「完了」で li に done クラスを toggle、「削除」で li を remove
+    //   4. data-id（= Date.now() など）で行を識別できるようにする
+    //
+    // ★★ 挑戦：絞り込みフィルタ
+    //   ・状態を配列 todos = [{id, text, done}] で持つ
+    //   ・画面は render() で「配列から毎回作り直す」設計にする
+    //   ・#filter のボタンで all / active / done を切り替える
+    //   ・余裕があれば DocumentFragment で一括描画
+    // =========================================================
+
+    const input = document.querySelector('#todo-input');
+    const list = document.querySelector('#todo-list');
+
+    // TODO: ここに追加・完了・削除を書く
+
+
+  </script>
+</body>
+</html>

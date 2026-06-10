@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<title>第5回 基礎演習スターター</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 720px; margin: 24px auto; padding: 0 16px; line-height: 1.7; }
+  section { border: 1px solid #ddd; border-radius: 10px; padding: 16px 20px; margin-bottom: 20px; }
+  h2 { margin: 0 0 4px; }
+  .goal { color: #2563eb; font-size: 14px; margin-bottom: 12px; }
+  button { padding: 6px 14px; margin-right: 6px; cursor: pointer; }
+  input { padding: 6px 10px; }
+  ul { padding-left: 20px; }
+  /* 演習③で使うクラス（CSSは用意済み。JSで付け外しするだけ） */
+  body.dark { background: #0f172a; color: #e2e8f0; }
+  body.dark section { border-color: #334155; }
+</style>
+</head>
+<body>
+  <h1>第5回 基礎演習（HTMLは用意済み・JSだけ書く）</h1>
+
+  <!-- ===== 演習①：テキスト切替 ===== -->
+  <section>
+    <h2>演習① テキスト切替</h2>
+    <p class="goal">ゴール：ボタンを押すと文言が「こんにちは」⇄「さようなら」で切り替わる</p>
+    <p id="msg">こんにちは</p>
+    <button id="toggle-btn">切替</button>
+  </section>
+
+  <!-- ===== 演習②：リストに追加 ===== -->
+  <section>
+    <h2>演習② リストに追加</h2>
+    <p class="goal">ゴール：入力した文字を &lt;li&gt; として一覧に追加する</p>
+    <input id="item-input" placeholder="項目を入力" />
+    <button id="add-btn">追加</button>
+    <ul id="list"></ul>
+  </section>
+
+  <!-- ===== 演習③：テーマ切替 ===== -->
+  <section>
+    <h2>演習③ テーマ切替</h2>
+    <p class="goal">ゴール：ボタンで &lt;body&gt; に dark クラスを付け外しする</p>
+    <button id="theme-btn">ダーク切替</button>
+  </section>
+
+  <script>
+    // =========================================================
+    // ここから下にJSを書く。HTMLは上にすべて用意済み。
+    // 取得 → 操作 → 生成 の3ステップを思い出そう。
+    // 1コマ目の「コンソールで試す①②③」のコードが土台になる。
+    // =========================================================
+
+    // ----- 演習① テキスト切替 -----
+    // ヒント：querySelector で #msg と #toggle-btn を取得し、
+    //        addEventListener('click', ...) の中で textContent を入れ替える。
+    // TODO:
+
+
+    // ----- 演習② リストに追加 -----
+    // ヒント：#add-btn のクリックで、#item-input の value を読み、
+    //        createElement('li') → textContent → #list に append。
+    //        空入力は弾く。追加後は input を空にする。
+    // TODO:
+
+
+    // ----- 演習③ テーマ切替 -----
+    // ヒント：#theme-btn のクリックで document.body.classList.toggle('dark')。
+    // TODO:
+
+  </script>
+</body>
+</html>

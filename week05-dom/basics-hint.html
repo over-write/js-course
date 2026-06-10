@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<title>第5回 基礎演習（ヒント版）</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 720px; margin: 24px auto; padding: 0 16px; line-height: 1.7; }
+  section { border: 1px solid #ddd; border-radius: 10px; padding: 16px 20px; margin-bottom: 20px; }
+  h2 { margin: 0 0 4px; }
+  .goal { color: #2563eb; font-size: 14px; margin-bottom: 12px; }
+  button { padding: 6px 14px; margin-right: 6px; cursor: pointer; }
+  input { padding: 6px 10px; }
+  ul { padding-left: 20px; }
+  body.dark { background: #0f172a; color: #e2e8f0; }
+  body.dark section { border-color: #334155; }
+</style>
+</head>
+<body>
+  <h1>第5回 基礎演習（ヒント版：____ を埋める）</h1>
+
+  <section>
+    <h2>演習① テキスト切替</h2>
+    <p id="msg">こんにちは</p>
+    <button id="toggle-btn">切替</button>
+  </section>
+
+  <section>
+    <h2>演習② リストに追加</h2>
+    <input id="item-input" placeholder="項目を入力" />
+    <button id="add-btn">追加</button>
+    <ul id="list"></ul>
+  </section>
+
+  <section>
+    <h2>演習③ テーマ切替</h2>
+    <button id="theme-btn">ダーク切替</button>
+  </section>
+
+  <script>
+    // ____ の部分を埋めれば動く。1行ずつ意味を考えながら。
+
+    // ----- 演習① テキスト切替 -----
+    const msg = document.querySelector('____');     // ① #msg を取る
+    const toggleBtn = document.querySelector('____'); // ② #toggle-btn を取る
+    toggleBtn.addEventListener('click', () => {
+      // 今が「こんにちは」なら「さようなら」、そうでなければ「こんにちは」
+      msg.____ = msg.____ === 'こんにちは' ? 'さようなら' : 'こんにちは';
+    });
+
+    // ----- 演習② リストに追加 -----
+    const input = document.querySelector('#item-input');
+    const list = document.querySelector('#list');
+    document.querySelector('#add-btn').addEventListener('click', () => {
+      const text = input.value.____();   // ③ 前後の空白を除く（trim）
+      if (!text) return;                 // 空なら何もしない
+      const li = document.____('li');    // ④ li を作る（createElement）
+      li.textContent = ____;             // ⑤ text を入れる
+      list.____(li);                     // ⑥ 末尾に追加（append）
+      input.value = '';                  // 入力欄を空に
+    });
+
+    // ----- 演習③ テーマ切替 -----
+    document.querySelector('#theme-btn').addEventListener('click', () => {
+      document.body.classList.____('dark');  // ⑦ 付け外し（toggle）
+    });
+  </script>
+</body>
+</html>
